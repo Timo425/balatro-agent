@@ -146,6 +146,9 @@ behind it.
 - Code, comments and docs in this repo are in English (it builds on English
   upstreams and the docs are read by models). Terminal output is partly Estonian.
 - The game install stays vanilla; play on Profile 2/3, never Profile 1.
+- A live run of an LLM playing alone (`tools/vibe_play.py`, one seed) gets a row in the owner's vault
+  note `Arvutimängud/Balatro/advisor-bot-benchmark.md`, "LLM runs outside the benchmark", beside the
+  same models' runs over balatro-advisor; a run with fallbacks gets none (it isn't the model's).
 - Bench sessions: `tools/bot.sh start` launches the game with Steamodded + BalatroBot from
   a separate `Balatro/BotMods/` folder (Lovely `--mod-dir`) on Profile 3, and
   `tools/bot.sh stop` closes it and restores the player's settings (Profile 1). Normal
