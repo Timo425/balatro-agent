@@ -380,8 +380,9 @@ class AgenticBackend(BaseBackend):
                 res = self.decision_hook(context, question_id, instructions, criteria)
                 if res in criteria:
                     return res
-            except Exception:
-                pass
+            except Exception as e:
+                # still the fallback below, but said: a hook's own bug otherwise reads as the model not answering
+                print(f"agentic hook failed on {question_id}: {e!r}")
 
         if self.interactive:
             print(f"\n--- AGENTIC DECISION: {question_id} ---")
